@@ -15,6 +15,7 @@ await pool.query(`create table if not exists claims(
   token text, created_at timestamptz default now())`);
 
 const app = express();
+app.set("trust proxy", true);
 app.use(express.json({ limit: "1mb" }));
 const baseUrl = (req) => `${req.protocol}://${req.get("host")}`;
 
